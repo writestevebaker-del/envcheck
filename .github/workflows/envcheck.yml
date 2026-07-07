@@ -16,7 +16,14 @@ jobs:
           python-version: "3.12"
 
       - name: Install EnvCheck
-        run: pip install -e .
+        run: pip install -e . pytest
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Bootstrap CI env
+        run: |
+          printf 'API_KEY=ci-demo\nDB_HOST=localhost\nPORT=8080\n' > .env
 
       - name: Check .env health
         run: envcheck doctor . --fail-on-critical
